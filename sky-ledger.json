@@ -1,0 +1,1278 @@
+{
+  "apiVersion": "dashboard.grafana.app/v1beta1",
+  "kind": "Dashboard",
+  "metadata": {
+    "name": "ad9fwkd",
+    "namespace": "default",
+    "uid": "WX7VMEf5wVy4kRrRPXWoBB4nuzrKyrHpu0MiOJRXSYkX",
+    "resourceVersion": "24",
+    "generation": 24,
+    "creationTimestamp": "2025-12-28T03:30:03Z",
+    "labels": {
+      "grafana.app/deprecatedInternalID": "1"
+    },
+    "annotations": {
+      "grafana.app/createdBy": "user:ef8axa9r43f9ce",
+      "grafana.app/updatedBy": "user:ef8axa9r43f9ce",
+      "grafana.app/updatedTimestamp": "2026-12-26T03:12:06Z"
+    }
+  },
+  "spec": {
+    "annotations": {
+      "list": [
+        {
+          "builtIn": 1,
+          "datasource": {
+            "type": "grafana",
+            "uid": "-- Grafana --"
+          },
+          "enable": true,
+          "hide": true,
+          "iconColor": "rgba(0, 211, 255, 1)",
+          "name": "Annotations & Alerts",
+          "type": "dashboard"
+        }
+      ]
+    },
+    "description": "Temp Series - Brampton, ON",
+    "editable": true,
+    "fiscalYearStartMonth": 0,
+    "graphTooltip": 0,
+    "id": 1,
+    "links": [],
+    "panels": [
+      {
+        "fieldConfig": {
+          "defaults": {},
+          "overrides": []
+        },
+        "gridPos": {
+          "h": 4,
+          "w": 24,
+          "x": 0,
+          "y": 0
+        },
+        "id": 19,
+        "options": {
+          "code": {
+            "language": "plaintext",
+            "showLineNumbers": false,
+            "showMiniMap": false
+          },
+          "content": "<div style=\"display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;text-align:center;line-height:1.2;\">\n  <div style=\"font-size:48px;font-weight:700;letter-spacing:0.5px;\">\n    ☀️ 🌧️ Sky Ledger ❄️ ☁️\n  </div>\n  <div style=\"font-size:16px;font-weight:400;opacity:0.75;margin-top:6px;\">\n    Live weather conditions &amp; historical trends powered by Open-Meteo, Python &amp; InfluxDB\n  </div>\n</div>",
+          "mode": "markdown"
+        },
+        "pluginVersion": "12.3.1",
+        "title": "Sky Ledger",
+        "type": "text"
+      },
+      {
+        "collapsed": false,
+        "gridPos": {
+          "h": 1,
+          "w": 24,
+          "x": 0,
+          "y": 4
+        },
+        "id": 12,
+        "panels": [],
+        "title": "Current Conditions",
+        "type": "row"
+      },
+      {
+        "datasource": {
+          "uid": "ef8b26nnurrwgd"
+        },
+        "fieldConfig": {
+          "defaults": {
+            "color": {
+              "mode": "thresholds"
+            },
+            "fieldMinMax": false,
+            "mappings": [],
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {
+                  "color": "green",
+                  "value": 0
+                },
+                {
+                  "color": "blue",
+                  "value": -20
+                },
+                {
+                  "color": "red",
+                  "value": 20
+                }
+              ]
+            },
+            "unit": "celsius"
+          },
+          "overrides": [
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "Temperature"
+              },
+              "properties": [
+                {
+                  "id": "displayName",
+                  "value": "Current Temperature"
+                }
+              ]
+            }
+          ]
+        },
+        "gridPos": {
+          "h": 5,
+          "w": 7,
+          "x": 0,
+          "y": 5
+        },
+        "id": 6,
+        "options": {
+          "colorMode": "value",
+          "graphMode": "area",
+          "justifyMode": "auto",
+          "orientation": "auto",
+          "percentChangeColorMode": "standard",
+          "reduceOptions": {
+            "calcs": [
+              "lastNotNull"
+            ],
+            "fields": "",
+            "values": false
+          },
+          "showPercentChange": false,
+          "textMode": "value_and_name",
+          "wideLayout": true
+        },
+        "pluginVersion": "12.3.1",
+        "targets": [
+          {
+            "query": "from(bucket: \"Weather Bucket\")\r\n  |> range(start: v.timeRangeStart, stop: now())\r\n  |> filter(fn: (r) => r._measurement == \"Temperature\")\r\n  |> filter(fn: (r) => r._field == \"Temperature\")\r\n  |> last()",
+            "refId": "A"
+          }
+        ],
+        "title": "Actual Temperature",
+        "type": "stat"
+      },
+      {
+        "datasource": {
+          "type": "influxdb",
+          "uid": "ef8b26nnurrwgd"
+        },
+        "description": "Current Weather",
+        "fieldConfig": {
+          "defaults": {
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {
+                  "color": "green",
+                  "value": 0
+                },
+                {
+                  "color": "red",
+                  "value": 80
+                }
+              ]
+            }
+          },
+          "overrides": []
+        },
+        "gridPos": {
+          "h": 7,
+          "w": 7,
+          "x": 7,
+          "y": 5
+        },
+        "id": 7,
+        "options": {
+          "afterRender": "",
+          "content": "<div style=\"text-align: center;\">\n  {{#if (contains (variable \"weather_code\") \"0\")}}\n    <img src=\"https://openweathermap.org/img/wn/01d@2x.png\" alt=\"Sunny\" style=\"width: 150px; height: 150px;\">\n    <div style=\"margin-top: 10px; font-size: 24px; font-weight: bold;\">Clear</div>\n  {{/if}}\n  {{#if (contains (variable \"weather_code\") \"1\")}}\n    <img src=\"https://openweathermap.org/img/wn/01d@2x.png\" alt=\"Mainly Sunny\" style=\"width: 150px; height: 150px;\">\n    <div style=\"margin-top: 10px; font-size: 24px; font-weight: bold;\">Mainly Clear</div>\n  {{/if}}\n  {{#if (contains (variable \"weather_code\") \"2\")}}\n    <img src=\"https://openweathermap.org/img/wn/02d@2x.png\" alt=\"Partly Cloudy\" style=\"width: 150px; height: 150px;\">\n    <div style=\"margin-top: 10px; font-size: 24px; font-weight: bold;\">Partly Cloudy</div>\n  {{/if}}\n  {{#if (contains (variable \"weather_code\") \"3\")}}\n    <img src=\"https://openweathermap.org/img/wn/03d@2x.png\" alt=\"Cloudy\" style=\"width: 150px; height: 150px;\">\n    <div style=\"margin-top: 10px; font-size: 24px; font-weight: bold;\">Cloudy</div>\n  {{/if}}\n  {{#if (contains (variable \"weather_code\") \"45\")}}\n    <img src=\"https://openweathermap.org/img/wn/50d@2x.png\" alt=\"Foggy\" style=\"width: 150px; height: 150px;\">\n    <div style=\"margin-top: 10px; font-size: 24px; font-weight: bold;\">Foggy</div>\n  {{/if}}\n  {{#if (contains (variable \"weather_code\") \"48\")}}\n    <img src=\"https://openweathermap.org/img/wn/50d@2x.png\" alt=\"Rime Fog\" style=\"width: 150px; height: 150px;\">\n    <div style=\"margin-top: 10px; font-size: 24px; font-weight: bold;\">Rime Fog</div>\n  {{/if}}\n  {{#if (contains (variable \"weather_code\") \"51\")}}\n    <img src=\"https://openweathermap.org/img/wn/09d@2x.png\" alt=\"Light Drizzle\" style=\"width: 150px; height: 150px;\">\n    <div style=\"margin-top: 10px; font-size: 24px; font-weight: bold;\">Light Drizzle</div>\n  {{/if}}\n  {{#if (contains (variable \"weather_code\") \"53\")}}\n    <img src=\"https://openweathermap.org/img/wn/09d@2x.png\" alt=\"Drizzle\" style=\"width: 150px; height: 150px;\">\n    <div style=\"margin-top: 10px; font-size: 24px; font-weight: bold;\">Drizzle</div>\n  {{/if}}\n  {{#if (contains (variable \"weather_code\") \"55\")}}\n    <img src=\"https://openweathermap.org/img/wn/09d@2x.png\" alt=\"Heavy Drizzle\" style=\"width: 150px; height: 150px;\">\n    <div style=\"margin-top: 10px; font-size: 24px; font-weight: bold;\">Heavy Drizzle</div>\n  {{/if}}\n  {{#if (contains (variable \"weather_code\") \"56\")}}\n    <img src=\"https://openweathermap.org/img/wn/09d@2x.png\" alt=\"Light Freezing Drizzle\" style=\"width: 150px; height: 150px;\">\n    <div style=\"margin-top: 10px; font-size: 24px; font-weight: bold;\">Light Freezing Drizzle</div>\n  {{/if}}\n  {{#if (contains (variable \"weather_code\") \"57\")}}\n    <img src=\"https://openweathermap.org/img/wn/09d@2x.png\" alt=\"Freezing Drizzle\" style=\"width: 150px; height: 150px;\">\n    <div style=\"margin-top: 10px; font-size: 24px; font-weight: bold;\">Freezing Drizzle</div>\n  {{/if}}\n  {{#if (contains (variable \"weather_code\") \"61\")}}\n    <img src=\"https://openweathermap.org/img/wn/10d@2x.png\" alt=\"Light Rain\" style=\"width: 150px; height: 150px;\">\n    <div style=\"margin-top: 10px; font-size: 24px; font-weight: bold;\">Light Rain</div>\n  {{/if}}\n  {{#if (contains (variable \"weather_code\") \"63\")}}\n    <img src=\"https://openweathermap.org/img/wn/10d@2x.png\" alt=\"Rain\" style=\"width: 150px; height: 150px;\">\n    <div style=\"margin-top: 10px; font-size: 24px; font-weight: bold;\">Rain</div>\n  {{/if}}\n  {{#if (contains (variable \"weather_code\") \"65\")}}\n    <img src=\"https://openweathermap.org/img/wn/10d@2x.png\" alt=\"Heavy Rain\" style=\"width: 150px; height: 150px;\">\n    <div style=\"margin-top: 10px; font-size: 24px; font-weight: bold;\">Heavy Rain</div>\n  {{/if}}\n  {{#if (contains (variable \"weather_code\") \"66\")}}\n    <img src=\"https://openweathermap.org/img/wn/10d@2x.png\" alt=\"Light Freezing Rain\" style=\"width: 150px; height: 150px;\">\n    <div style=\"margin-top: 10px; font-size: 24px; font-weight: bold;\">Light Freezing Rain</div>\n  {{/if}}\n  {{#if (contains (variable \"weather_code\") \"67\")}}\n    <img src=\"https://openweathermap.org/img/wn/10d@2x.png\" alt=\"Freezing Rain\" style=\"width: 150px; height: 150px;\">\n    <div style=\"margin-top: 10px; font-size: 24px; font-weight: bold;\">Freezing Rain</div>\n  {{/if}}\n  {{#if (contains (variable \"weather_code\") \"71\")}}\n    <img src=\"https://openweathermap.org/img/wn/13d@2x.png\" alt=\"Light Snow\" style=\"width: 150px; height: 150px;\">\n    <div style=\"margin-top: 10px; font-size: 24px; font-weight: bold;\">Light Snow</div>\n  {{/if}}\n  {{#if (contains (variable \"weather_code\") \"73\")}}\n    <img src=\"https://openweathermap.org/img/wn/13d@2x.png\" alt=\"Snow\" style=\"width: 150px; height: 150px;\">\n    <div style=\"margin-top: 10px; font-size: 24px; font-weight: bold;\">Snow</div>\n  {{/if}}\n  {{#if (contains (variable \"weather_code\") \"75\")}}\n    <img src=\"https://openweathermap.org/img/wn/13d@2x.png\" alt=\"Heavy Snow\" style=\"width: 150px; height: 150px;\">\n    <div style=\"margin-top: 10px; font-size: 24px; font-weight: bold;\">Heavy Snow</div>\n  {{/if}}\n  {{#if (contains (variable \"weather_code\") \"77\")}}\n    <img src=\"https://openweathermap.org/img/wn/13d@2x.png\" alt=\"Snow Grains\" style=\"width: 150px; height: 150px;\">\n    <div style=\"margin-top: 10px; font-size: 24px; font-weight: bold;\">Snow Grains</div>\n  {{/if}}\n  {{#if (contains (variable \"weather_code\") \"80\")}}\n    <img src=\"https://openweathermap.org/img/wn/09d@2x.png\" alt=\"Light Showers\" style=\"width: 150px; height: 150px;\">\n    <div style=\"margin-top: 10px; font-size: 24px; font-weight: bold;\">Light Showers</div>\n  {{/if}}\n  {{#if (contains (variable \"weather_code\") \"81\")}}\n    <img src=\"https://openweathermap.org/img/wn/09d@2x.png\" alt=\"Showers\" style=\"width: 150px; height: 150px;\">\n    <div style=\"margin-top: 10px; font-size: 24px; font-weight: bold;\">Showers</div>\n  {{/if}}\n  {{#if (contains (variable \"weather_code\") \"82\")}}\n    <img src=\"https://openweathermap.org/img/wn/09d@2x.png\" alt=\"Heavy Showers\" style=\"width: 150px; height: 150px;\">\n    <div style=\"margin-top: 10px; font-size: 24px; font-weight: bold;\">Heavy Showers</div>\n  {{/if}}\n  {{#if (contains (variable \"weather_code\") \"85\")}}\n    <img src=\"https://openweathermap.org/img/wn/13d@2x.png\" alt=\"Light Snow Showers\" style=\"width: 150px; height: 150px;\">\n    <div style=\"margin-top: 10px; font-size: 24px; font-weight: bold;\">Light Snow Showers</div>\n  {{/if}}\n  {{#if (contains (variable \"weather_code\") \"86\")}}\n    <img src=\"https://openweathermap.org/img/wn/13d@2x.png\" alt=\"Snow Showers\" style=\"width: 150px; height: 150px;\">\n    <div style=\"margin-top: 10px; font-size: 24px; font-weight: bold;\">Snow Showers</div>\n  {{/if}}\n  {{#if (contains (variable \"weather_code\") \"95\")}}\n    <img src=\"https://openweathermap.org/img/wn/11d@2x.png\" alt=\"Thunderstorm\" style=\"width: 150px; height: 150px;\">\n    <div style=\"margin-top: 10px; font-size: 24px; font-weight: bold;\">Thunderstorm</div>\n  {{/if}}\n  {{#if (contains (variable \"weather_code\") \"96\")}}\n    <img src=\"https://openweathermap.org/img/wn/11d@2x.png\" alt=\"Light Thunderstorms With Hail\" style=\"width: 150px; height: 150px;\">\n    <div style=\"margin-top: 10px; font-size: 24px; font-weight: bold;\">Light Thunderstorms With Hail</div>\n  {{/if}}\n  {{#if (contains (variable \"weather_code\") \"99\")}}\n    <img src=\"https://openweathermap.org/img/wn/11d@2x.png\" alt=\"Thunderstorm With Hail\" style=\"width: 150px; height: 150px;\">\n    <div style=\"margin-top: 10px; font-size: 24px; font-weight: bold;\">Thunderstorm With Hail</div>\n  {{/if}}\n</div>",
+          "contentPartials": [],
+          "defaultContent": "The query didn't return any results.",
+          "editor": {
+            "format": "auto",
+            "language": "handlebars"
+          },
+          "editors": [],
+          "externalStyles": [],
+          "helpers": "",
+          "renderMode": "everyRow",
+          "status": "Weather Code",
+          "styles": "",
+          "wrap": true
+        },
+        "pluginVersion": "6.2.0",
+        "targets": [
+          {
+            "query": "from(bucket: \"Weather Bucket\")\r\n  |> range(start: v.timeRangeStart, stop: now())\r\n  |> filter(fn: (r) => r._measurement == \"Weather Code\")\r\n  |> filter(fn: (r) => r._field == \"Weather Code\")\r\n  |> last()",
+            "refId": "A"
+          }
+        ],
+        "title": "Current Conditions",
+        "type": "marcusolsson-dynamictext-panel"
+      },
+      {
+        "datasource": {
+          "type": "influxdb",
+          "uid": "ef8b26nnurrwgd"
+        },
+        "fieldConfig": {
+          "defaults": {
+            "color": {
+              "fixedColor": "semi-dark-green",
+              "mode": "shades"
+            },
+            "custom": {
+              "axisBorderShow": false,
+              "axisCenteredZero": false,
+              "axisColorMode": "text",
+              "axisLabel": "",
+              "axisPlacement": "auto",
+              "fillOpacity": 80,
+              "gradientMode": "none",
+              "hideFrom": {
+                "legend": false,
+                "tooltip": false,
+                "viz": false
+              },
+              "lineWidth": 1,
+              "scaleDistribution": {
+                "type": "linear"
+              },
+              "thresholdsStyle": {
+                "mode": "off"
+              }
+            },
+            "displayName": "Rain (mm)",
+            "mappings": [],
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {
+                  "color": "green",
+                  "value": 0
+                },
+                {
+                  "color": "red",
+                  "value": 80
+                }
+              ]
+            },
+            "unit": "mm"
+          },
+          "overrides": []
+        },
+        "gridPos": {
+          "h": 7,
+          "w": 10,
+          "x": 14,
+          "y": 5
+        },
+        "id": 13,
+        "options": {
+          "barRadius": 0,
+          "barWidth": 1,
+          "fullHighlight": false,
+          "groupWidth": 0.7,
+          "legend": {
+            "calcs": [],
+            "displayMode": "list",
+            "placement": "bottom",
+            "showLegend": true
+          },
+          "orientation": "auto",
+          "showValue": "never",
+          "stacking": "none",
+          "tooltip": {
+            "hideZeros": false,
+            "mode": "single",
+            "sort": "none"
+          },
+          "xField": "_time",
+          "xTickLabelRotation": 0,
+          "xTickLabelSpacing": 100
+        },
+        "pluginVersion": "12.3.1",
+        "targets": [
+          {
+            "datasource": {
+              "type": "influxdb",
+              "uid": "ef8b26nnurrwgd"
+            },
+            "query": "\r\nfrom(bucket: \"Weather Bucket\")\r\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\r\n  |> filter(fn: (r) => r._measurement == \"Rainfall\")\r\n  |> filter(fn: (r) => r._field == \"Rainfall\")\r\n  |> aggregateWindow(\r\n      every: 1d,\r\n      fn: sum,\r\n      createEmpty: false\r\n  )\r\n",
+            "refId": "A"
+          }
+        ],
+        "title": "Daily Rainfall (mm)",
+        "type": "barchart"
+      },
+      {
+        "datasource": {
+          "uid": "ef8b26nnurrwgd"
+        },
+        "fieldConfig": {
+          "defaults": {
+            "color": {
+              "mode": "thresholds"
+            },
+            "fieldMinMax": false,
+            "mappings": [],
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {
+                  "color": "green",
+                  "value": 0
+                },
+                {
+                  "color": "purple",
+                  "value": -20
+                },
+                {
+                  "color": "blue",
+                  "value": -10
+                }
+              ]
+            },
+            "unit": "celsius"
+          },
+          "overrides": [
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "Apparent Temperature"
+              },
+              "properties": [
+                {
+                  "id": "displayName",
+                  "value": "Feels Like"
+                }
+              ]
+            }
+          ]
+        },
+        "gridPos": {
+          "h": 5,
+          "w": 7,
+          "x": 0,
+          "y": 10
+        },
+        "id": 8,
+        "options": {
+          "colorMode": "value",
+          "graphMode": "area",
+          "justifyMode": "auto",
+          "orientation": "auto",
+          "percentChangeColorMode": "standard",
+          "reduceOptions": {
+            "calcs": [
+              "lastNotNull"
+            ],
+            "fields": "",
+            "values": false
+          },
+          "showPercentChange": false,
+          "textMode": "value_and_name",
+          "wideLayout": true
+        },
+        "pluginVersion": "12.3.1",
+        "targets": [
+          {
+            "query": "from(bucket: \"Weather Bucket\")\r\n  |> range(start: v.timeRangeStart, stop: now())\r\n  |> filter(fn: (r) => r._measurement == \"Apparent Temperature\")\r\n  |> filter(fn: (r) => r._field == \"Apparent Temperature\")\r\n  |> last()",
+            "refId": "A"
+          }
+        ],
+        "title": "Apparent Temperature",
+        "type": "stat"
+      },
+      {
+        "datasource": {
+          "uid": "ef8b26nnurrwgd"
+        },
+        "fieldConfig": {
+          "defaults": {
+            "color": {
+              "mode": "thresholds"
+            },
+            "custom": {
+              "axisBorderShow": false,
+              "axisCenteredZero": false,
+              "axisColorMode": "text",
+              "axisLabel": "Velocity",
+              "axisPlacement": "auto",
+              "fillOpacity": 100,
+              "gradientMode": "none",
+              "hideFrom": {
+                "legend": false,
+                "tooltip": false,
+                "viz": false
+              },
+              "lineWidth": 4,
+              "scaleDistribution": {
+                "type": "linear"
+              },
+              "thresholdsStyle": {
+                "mode": "off"
+              }
+            },
+            "mappings": [],
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {
+                  "color": "green",
+                  "value": 0
+                },
+                {
+                  "color": "#EAB839",
+                  "value": 10
+                },
+                {
+                  "color": "orange",
+                  "value": 20
+                },
+                {
+                  "color": "red",
+                  "value": 30
+                },
+                {
+                  "color": "purple",
+                  "value": 40
+                }
+              ]
+            },
+            "unit": "velocitykmh"
+          },
+          "overrides": [
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "_time"
+              },
+              "properties": [
+                {
+                  "id": "displayName",
+                  "value": "Time"
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "direction"
+              },
+              "properties": [
+                {
+                  "id": "displayName",
+                  "value": "Wind Direction"
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "speed"
+              },
+              "properties": [
+                {
+                  "id": "displayName",
+                  "value": "Wind Speed"
+                }
+              ]
+            }
+          ]
+        },
+        "gridPos": {
+          "h": 8,
+          "w": 7,
+          "x": 7,
+          "y": 12
+        },
+        "id": 2,
+        "options": {
+          "barRadius": 0.5,
+          "barWidth": 1,
+          "fullHighlight": false,
+          "groupWidth": 0.7,
+          "legend": {
+            "calcs": [],
+            "displayMode": "list",
+            "placement": "right",
+            "showLegend": true
+          },
+          "orientation": "auto",
+          "showValue": "always",
+          "stacking": "none",
+          "text": {},
+          "tooltip": {
+            "hideZeros": false,
+            "mode": "single",
+            "sort": "none"
+          },
+          "xField": "direction",
+          "xTickLabelRotation": 0,
+          "xTickLabelSpacing": 0
+        },
+        "pluginVersion": "12.3.1",
+        "targets": [
+          {
+            "query": "windSpeed =\r\n  from(bucket: \"Weather Bucket\")\r\n    |> range(start: -1h, stop: now())\r\n    |> filter(fn: (r) => r._measurement == \"Wind Speed\")\r\n    |> filter(fn: (r) => r._field == \"Wind Speed\")\r\n    |> keep(columns: [\"_time\", \"_value\"])\r\n    |> rename(columns: {_value: \"speed\"})\r\n\r\nwindDir =\r\n  from(bucket: \"Weather Bucket\")\r\n    |> range(start: -1h, stop: now())\r\n    |> filter(fn: (r) => r._measurement == \"Wind Direction\")\r\n    |> filter(fn: (r) => r._field == \"Wind Direction\")\r\n    |> map(fn: (r) => ({\r\n        r with\r\n        direction:\r\n          if r._value < 22.5 then \"N\"\r\n          else if r._value < 67.5 then \"NE\"\r\n          else if r._value < 112.5 then \"E\"\r\n          else if r._value < 157.5 then \"SE\"\r\n          else if r._value < 202.5 then \"S\"\r\n          else if r._value < 247.5 then \"SW\"\r\n          else if r._value < 292.5 then \"W\"\r\n          else if r._value < 337.5 then \"NW\"\r\n          else \"N\"\r\n    }))\r\n    |> keep(columns: [\"_time\", \"direction\"])\r\n\r\njoin(\r\n  tables: {speed: windSpeed, dir: windDir},\r\n  on: [\"_time\"]\r\n)\r\n",
+            "refId": "A"
+          }
+        ],
+        "title": "Current Wind Speed and Direction",
+        "type": "barchart"
+      },
+      {
+        "datasource": {
+          "type": "influxdb",
+          "uid": "ef8b26nnurrwgd"
+        },
+        "fieldConfig": {
+          "defaults": {
+            "color": {
+              "fixedColor": "semi-dark-blue",
+              "mode": "shades"
+            },
+            "custom": {
+              "axisBorderShow": false,
+              "axisCenteredZero": false,
+              "axisColorMode": "text",
+              "axisLabel": "",
+              "axisPlacement": "auto",
+              "fillOpacity": 80,
+              "gradientMode": "none",
+              "hideFrom": {
+                "legend": false,
+                "tooltip": false,
+                "viz": false
+              },
+              "lineWidth": 2,
+              "scaleDistribution": {
+                "type": "linear"
+              },
+              "thresholdsStyle": {
+                "mode": "off"
+              }
+            },
+            "displayName": "Snow (cm)",
+            "mappings": [],
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {
+                  "color": "green",
+                  "value": 0
+                },
+                {
+                  "color": "red",
+                  "value": 80
+                }
+              ]
+            },
+            "unit": "cm"
+          },
+          "overrides": [
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "direction"
+              },
+              "properties": [
+                {
+                  "id": "displayName",
+                  "value": "Wind Direction"
+                }
+              ]
+            }
+          ]
+        },
+        "gridPos": {
+          "h": 8,
+          "w": 10,
+          "x": 14,
+          "y": 12
+        },
+        "id": 14,
+        "options": {
+          "barRadius": 0,
+          "barWidth": 1,
+          "fullHighlight": false,
+          "groupWidth": 0.7,
+          "legend": {
+            "calcs": [],
+            "displayMode": "list",
+            "placement": "bottom",
+            "showLegend": true
+          },
+          "orientation": "auto",
+          "showValue": "never",
+          "stacking": "none",
+          "tooltip": {
+            "hideZeros": false,
+            "mode": "single",
+            "sort": "none"
+          },
+          "xField": "_time",
+          "xTickLabelRotation": 0,
+          "xTickLabelSpacing": 100
+        },
+        "pluginVersion": "12.3.1",
+        "targets": [
+          {
+            "datasource": {
+              "type": "influxdb",
+              "uid": "ef8b26nnurrwgd"
+            },
+            "query": "from(bucket: \"Weather Bucket\")\r\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\r\n  |> filter(fn: (r) => r._measurement == \"Snowfall\")\r\n  |> filter(fn: (r) => r._field == \"Snowfall\")\r\n  |> aggregateWindow(\r\n      every: 1d,\r\n      fn: sum,\r\n      createEmpty: false\r\n  )\r\n",
+            "refId": "A"
+          }
+        ],
+        "title": "Daily Snowfall (cm)",
+        "type": "barchart"
+      },
+      {
+        "datasource": {
+          "uid": "ef8b26nnurrwgd"
+        },
+        "fieldConfig": {
+          "defaults": {
+            "color": {
+              "mode": "continuous-GrYlRd"
+            },
+            "fieldMinMax": false,
+            "mappings": [],
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {
+                  "color": "green",
+                  "value": 0
+                }
+              ]
+            },
+            "unit": "percent"
+          },
+          "overrides": [
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "Apparent Temperature"
+              },
+              "properties": [
+                {
+                  "id": "displayName",
+                  "value": "Feels Like"
+                }
+              ]
+            }
+          ]
+        },
+        "gridPos": {
+          "h": 5,
+          "w": 7,
+          "x": 0,
+          "y": 15
+        },
+        "id": 9,
+        "options": {
+          "colorMode": "value",
+          "graphMode": "area",
+          "justifyMode": "auto",
+          "orientation": "auto",
+          "percentChangeColorMode": "standard",
+          "reduceOptions": {
+            "calcs": [
+              "lastNotNull"
+            ],
+            "fields": "",
+            "values": false
+          },
+          "showPercentChange": false,
+          "textMode": "value_and_name",
+          "wideLayout": true
+        },
+        "pluginVersion": "12.3.1",
+        "targets": [
+          {
+            "query": "from(bucket: \"Weather Bucket\")\r\n  |> range(start: v.timeRangeStart, stop: now())\r\n  |> filter(fn: (r) => r._measurement == \"Precipitation Probability\")\r\n  |> filter(fn: (r) => r._field == \"Precipitation Probability\")\r\n  |> last()",
+            "refId": "A"
+          }
+        ],
+        "title": "Precipitation Probability",
+        "type": "stat"
+      },
+      {
+        "collapsed": false,
+        "gridPos": {
+          "h": 1,
+          "w": 24,
+          "x": 0,
+          "y": 20
+        },
+        "id": 11,
+        "panels": [],
+        "title": "Hourly Conditions",
+        "type": "row"
+      },
+      {
+        "datasource": {
+          "type": "influxdb",
+          "uid": "ef8b26nnurrwgd"
+        },
+        "fieldConfig": {
+          "defaults": {
+            "color": {
+              "mode": "continuous-BlPu"
+            },
+            "custom": {
+              "axisBorderShow": true,
+              "axisCenteredZero": false,
+              "axisColorMode": "text",
+              "axisGridShow": true,
+              "axisLabel": "",
+              "axisPlacement": "auto",
+              "barAlignment": 0,
+              "barWidthFactor": 0.6,
+              "drawStyle": "line",
+              "fillOpacity": 0,
+              "gradientMode": "none",
+              "hideFrom": {
+                "legend": false,
+                "tooltip": false,
+                "viz": false
+              },
+              "insertNulls": false,
+              "lineInterpolation": "linear",
+              "lineWidth": 1,
+              "pointSize": 5,
+              "scaleDistribution": {
+                "type": "linear"
+              },
+              "showPoints": "auto",
+              "showValues": false,
+              "spanNulls": false,
+              "stacking": {
+                "group": "A",
+                "mode": "none"
+              },
+              "thresholdsStyle": {
+                "mode": "off"
+              }
+            },
+            "displayName": "Temperature",
+            "mappings": [],
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {
+                  "color": "green",
+                  "value": 0
+                },
+                {
+                  "color": "red",
+                  "value": 80
+                }
+              ]
+            },
+            "unit": "celsius"
+          },
+          "overrides": [
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "Apparent Temperature"
+              },
+              "properties": [
+                {
+                  "id": "displayName",
+                  "value": "Feels Like"
+                }
+              ]
+            }
+          ]
+        },
+        "gridPos": {
+          "h": 9,
+          "w": 24,
+          "x": 0,
+          "y": 21
+        },
+        "id": 1,
+        "options": {
+          "legend": {
+            "calcs": [],
+            "displayMode": "list",
+            "placement": "bottom",
+            "showLegend": true
+          },
+          "tooltip": {
+            "hideZeros": false,
+            "mode": "single",
+            "sort": "none"
+          }
+        },
+        "pluginVersion": "12.3.1",
+        "targets": [
+          {
+            "datasource": {
+              "type": "influxdb",
+              "uid": "ef8b26nnurrwgd"
+            },
+            "query": "temp =\r\n  from(bucket: \"Weather Bucket\")\r\n    |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\r\n    |> filter(fn: (r) => r._measurement == \"Temperature\")\r\n    |> filter(fn: (r) => r._field == \"Temperature\")\r\n\r\napparent =\r\n  from(bucket: \"Weather Bucket\")\r\n    |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\r\n    |> filter(fn: (r) => r._measurement == \"Apparent Temperature\")\r\n    |> filter(fn: (r) => r._field == \"Apparent Temperature\")\r\n\r\nunion(tables: [temp, apparent])",
+            "refId": "A"
+          }
+        ],
+        "title": "Past Temperatures & Apparent Temperature",
+        "type": "timeseries"
+      },
+      {
+        "datasource": {
+          "type": "influxdb",
+          "uid": "ef8b26nnurrwgd"
+        },
+        "fieldConfig": {
+          "defaults": {
+            "color": {
+              "mode": "continuous-BlPu"
+            },
+            "custom": {
+              "axisBorderShow": false,
+              "axisCenteredZero": false,
+              "axisColorMode": "text",
+              "axisLabel": "",
+              "axisPlacement": "auto",
+              "fillOpacity": 80,
+              "gradientMode": "none",
+              "hideFrom": {
+                "legend": false,
+                "tooltip": false,
+                "viz": false
+              },
+              "lineWidth": 1,
+              "scaleDistribution": {
+                "type": "linear"
+              },
+              "thresholdsStyle": {
+                "mode": "off"
+              }
+            },
+            "displayName": "Wind Speed",
+            "mappings": [],
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {
+                  "color": "green",
+                  "value": 0
+                },
+                {
+                  "color": "red",
+                  "value": 80
+                }
+              ]
+            },
+            "unit": "velocitykmh"
+          },
+          "overrides": [
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "direction"
+              },
+              "properties": [
+                {
+                  "id": "displayName",
+                  "value": "Wind Direction"
+                }
+              ]
+            }
+          ]
+        },
+        "gridPos": {
+          "h": 8,
+          "w": 24,
+          "x": 0,
+          "y": 30
+        },
+        "id": 4,
+        "options": {
+          "barRadius": 0,
+          "barWidth": 1,
+          "fullHighlight": false,
+          "groupWidth": 0.7,
+          "legend": {
+            "calcs": [],
+            "displayMode": "list",
+            "placement": "bottom",
+            "showLegend": true
+          },
+          "orientation": "auto",
+          "showValue": "never",
+          "stacking": "none",
+          "tooltip": {
+            "hideZeros": false,
+            "mode": "single",
+            "sort": "none"
+          },
+          "xField": "_time",
+          "xTickLabelRotation": 0,
+          "xTickLabelSpacing": 100
+        },
+        "pluginVersion": "12.3.1",
+        "targets": [
+          {
+            "datasource": {
+              "type": "influxdb",
+              "uid": "ef8b26nnurrwgd"
+            },
+            "query": "windSpeed =\r\n  from(bucket: \"Weather Bucket\")\r\n    |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\r\n    |> filter(fn: (r) => r._measurement == \"Wind Speed\")\r\n    |> filter(fn: (r) => r._field == \"Wind Speed\")\r\n    |> keep(columns: [\"_time\", \"_value\"])\r\n    |> rename(columns: {_value: \"speed\"})\r\n\r\nwindDir =\r\n  from(bucket: \"Weather Bucket\")\r\n    |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\r\n    |> filter(fn: (r) => r._measurement == \"Wind Direction\")\r\n    |> filter(fn: (r) => r._field == \"Wind Direction\")\r\n    |> map(fn: (r) => ({\r\n        r with\r\n        direction:\r\n          if r._value < 22.5 then \"N\"\r\n          else if r._value < 67.5 then \"NE\"\r\n          else if r._value < 112.5 then \"E\"\r\n          else if r._value < 157.5 then \"SE\"\r\n          else if r._value < 202.5 then \"S\"\r\n          else if r._value < 247.5 then \"SW\"\r\n          else if r._value < 292.5 then \"W\"\r\n          else if r._value < 337.5 then \"NW\"\r\n          else \"N\"\r\n    }))\r\n    |> keep(columns: [\"_time\", \"direction\"])\r\n\r\njoin(\r\n  tables: {speed: windSpeed, dir: windDir},\r\n  on: [\"_time\"]\r\n)\r\n",
+            "refId": "A"
+          }
+        ],
+        "title": "Wind Speed & Direction",
+        "type": "barchart"
+      },
+      {
+        "datasource": {
+          "type": "influxdb",
+          "uid": "ef8b26nnurrwgd"
+        },
+        "fieldConfig": {
+          "defaults": {
+            "color": {
+              "fixedColor": "semi-dark-green",
+              "mode": "shades"
+            },
+            "custom": {
+              "axisBorderShow": false,
+              "axisCenteredZero": false,
+              "axisColorMode": "text",
+              "axisLabel": "",
+              "axisPlacement": "auto",
+              "fillOpacity": 80,
+              "gradientMode": "none",
+              "hideFrom": {
+                "legend": false,
+                "tooltip": false,
+                "viz": false
+              },
+              "lineWidth": 1,
+              "scaleDistribution": {
+                "type": "linear"
+              },
+              "thresholdsStyle": {
+                "mode": "off"
+              }
+            },
+            "displayName": "Rain (mm)",
+            "mappings": [],
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {
+                  "color": "green",
+                  "value": 0
+                },
+                {
+                  "color": "red",
+                  "value": 80
+                }
+              ]
+            },
+            "unit": "mm"
+          },
+          "overrides": []
+        },
+        "gridPos": {
+          "h": 8,
+          "w": 24,
+          "x": 0,
+          "y": 38
+        },
+        "id": 16,
+        "options": {
+          "barRadius": 0,
+          "barWidth": 1,
+          "fullHighlight": false,
+          "groupWidth": 0.7,
+          "legend": {
+            "calcs": [],
+            "displayMode": "list",
+            "placement": "bottom",
+            "showLegend": true
+          },
+          "orientation": "auto",
+          "showValue": "never",
+          "stacking": "none",
+          "tooltip": {
+            "hideZeros": false,
+            "mode": "single",
+            "sort": "none"
+          },
+          "xField": "_time",
+          "xTickLabelRotation": 0,
+          "xTickLabelSpacing": 100
+        },
+        "pluginVersion": "12.3.1",
+        "targets": [
+          {
+            "datasource": {
+              "type": "influxdb",
+              "uid": "ef8b26nnurrwgd"
+            },
+            "query": "\r\nfrom(bucket: \"Weather Bucket\")\r\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\r\n  |> filter(fn: (r) => r._measurement == \"Rainfall\")\r\n  |> filter(fn: (r) => r._field == \"Rainfall\")\r\n\r\n",
+            "refId": "A"
+          }
+        ],
+        "title": "Rainfall (mm)",
+        "type": "barchart"
+      },
+      {
+        "datasource": {
+          "type": "influxdb",
+          "uid": "ef8b26nnurrwgd"
+        },
+        "fieldConfig": {
+          "defaults": {
+            "color": {
+              "fixedColor": "semi-dark-blue",
+              "mode": "shades"
+            },
+            "custom": {
+              "axisBorderShow": false,
+              "axisCenteredZero": false,
+              "axisColorMode": "text",
+              "axisLabel": "",
+              "axisPlacement": "auto",
+              "fillOpacity": 80,
+              "gradientMode": "none",
+              "hideFrom": {
+                "legend": false,
+                "tooltip": false,
+                "viz": false
+              },
+              "lineWidth": 2,
+              "scaleDistribution": {
+                "type": "linear"
+              },
+              "thresholdsStyle": {
+                "mode": "off"
+              }
+            },
+            "displayName": "Snow (cm)",
+            "mappings": [],
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {
+                  "color": "green",
+                  "value": 0
+                },
+                {
+                  "color": "red",
+                  "value": 80
+                }
+              ]
+            },
+            "unit": "cm"
+          },
+          "overrides": [
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "direction"
+              },
+              "properties": [
+                {
+                  "id": "displayName",
+                  "value": "Wind Direction"
+                }
+              ]
+            }
+          ]
+        },
+        "gridPos": {
+          "h": 8,
+          "w": 24,
+          "x": 0,
+          "y": 46
+        },
+        "id": 17,
+        "options": {
+          "barRadius": 0,
+          "barWidth": 1,
+          "fullHighlight": false,
+          "groupWidth": 0.7,
+          "legend": {
+            "calcs": [],
+            "displayMode": "list",
+            "placement": "bottom",
+            "showLegend": true
+          },
+          "orientation": "auto",
+          "showValue": "never",
+          "stacking": "none",
+          "tooltip": {
+            "hideZeros": false,
+            "mode": "single",
+            "sort": "none"
+          },
+          "xField": "_time",
+          "xTickLabelRotation": 0,
+          "xTickLabelSpacing": 100
+        },
+        "pluginVersion": "12.3.1",
+        "targets": [
+          {
+            "datasource": {
+              "type": "influxdb",
+              "uid": "ef8b26nnurrwgd"
+            },
+            "query": "from(bucket: \"Weather Bucket\")\r\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\r\n  |> filter(fn: (r) => r._measurement == \"Snowfall\")\r\n  |> filter(fn: (r) => r._field == \"Snowfall\")\r\n\r\n",
+            "refId": "A"
+          }
+        ],
+        "title": "Snowfall (cm)",
+        "type": "barchart"
+      },
+      {
+        "datasource": {
+          "type": "influxdb",
+          "uid": "ef8b26nnurrwgd"
+        },
+        "fieldConfig": {
+          "defaults": {
+            "color": {
+              "mode": "continuous-YlBl"
+            },
+            "custom": {
+              "axisBorderShow": true,
+              "axisCenteredZero": false,
+              "axisColorMode": "text",
+              "axisGridShow": true,
+              "axisLabel": "",
+              "axisPlacement": "auto",
+              "barAlignment": 0,
+              "barWidthFactor": 0.6,
+              "drawStyle": "line",
+              "fillOpacity": 0,
+              "gradientMode": "none",
+              "hideFrom": {
+                "legend": false,
+                "tooltip": false,
+                "viz": false
+              },
+              "insertNulls": false,
+              "lineInterpolation": "linear",
+              "lineWidth": 1,
+              "pointSize": 5,
+              "scaleDistribution": {
+                "type": "linear"
+              },
+              "showPoints": "auto",
+              "showValues": false,
+              "spanNulls": false,
+              "stacking": {
+                "group": "A",
+                "mode": "none"
+              },
+              "thresholdsStyle": {
+                "mode": "off"
+              }
+            },
+            "displayName": "Precipitation Probability",
+            "mappings": [],
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {
+                  "color": "green",
+                  "value": 0
+                },
+                {
+                  "color": "red",
+                  "value": 80
+                }
+              ]
+            },
+            "unit": "percent"
+          },
+          "overrides": []
+        },
+        "gridPos": {
+          "h": 10,
+          "w": 24,
+          "x": 0,
+          "y": 54
+        },
+        "id": 10,
+        "options": {
+          "legend": {
+            "calcs": [],
+            "displayMode": "list",
+            "placement": "bottom",
+            "showLegend": true
+          },
+          "tooltip": {
+            "hideZeros": false,
+            "mode": "single",
+            "sort": "none"
+          }
+        },
+        "pluginVersion": "12.3.1",
+        "targets": [
+          {
+            "datasource": {
+              "type": "influxdb",
+              "uid": "ef8b26nnurrwgd"
+            },
+            "query": "\r\nfrom(bucket: \"Weather Bucket\")\r\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\r\n  |> filter(fn: (r) => r._measurement == \"Precipitation Probability\")\r\n  |> filter(fn: (r) => r._field == \"Precipitation Probability\")\r\n",
+            "refId": "A"
+          }
+        ],
+        "title": "Precipitation Probability",
+        "type": "timeseries"
+      }
+    ],
+    "preload": false,
+    "schemaVersion": 42,
+    "tags": [],
+    "templating": {
+      "list": [
+        {
+          "current": {
+            "text": "0",
+            "value": "0"
+          },
+          "definition": "from(bucket: \"Weather Bucket\") \r\n  |> range(start: v.timeRangeStart, stop: now()) \r\n  |> filter(fn: (r) => r._measurement == \"Weather Code\") \r\n  |> filter(fn: (r) => r._field == \"Weather Code\") \r\n  |> last()",
+          "description": "Displays the current weather code in the World Meteorological Organization (WMO) format.",
+          "label": "Weather Code",
+          "name": "weather_code",
+          "options": [],
+          "query": {
+            "query": "from(bucket: \"Weather Bucket\") \r\n  |> range(start: v.timeRangeStart, stop: now()) \r\n  |> filter(fn: (r) => r._measurement == \"Weather Code\") \r\n  |> filter(fn: (r) => r._field == \"Weather Code\") \r\n  |> last()"
+          },
+          "refresh": 2,
+          "regex": "",
+          "type": "query"
+        }
+      ]
+    },
+    "time": {
+      "from": "now-7d",
+      "to": "now"
+    },
+    "timepicker": {},
+    "timezone": "browser",
+    "title": "Temperature Dashboard",
+    "uid": "ad9fwkd",
+    "version": 24
+  },
+  "status": {}
+}
